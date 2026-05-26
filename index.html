@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NICT - National Institute of Computer Technology, Chandigarh. Leading IT training institute offering professional courses in software development, web designing, and computer applications.">
+    <meta name="keywords" content="NICT, computer training, Chandigarh, IT courses, software development, web designing, programming courses">
+    <meta name="author" content="NICT Chandigarh">
+    <title>NICT - National Institute of Computer Technology | Chandigarh's Leading IT Training Institute</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome 6.4 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Google Fonts - Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-navy: #1f4068;
+            --secondary-teal: #00adb5;
+            --accent-gold: #f4b41a;
+            --white: #ffffff;
+            --soft-gray: #f7f9fa;
+            --text-dark: #2d3436;
+            --text-muted: #636e72;
+            --gradient-primary: linear-gradient(135deg, #0F2027 0%, #1f4068 50%, #2C5364 100%);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--soft-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-teal);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-navy);
+        }
+
+        /* Navigation Bar */
+        .navbar-custom {
+            background: var(--gradient-primary);
+            padding: 1rem 0;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-custom.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .navbar-brand-custom {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--white) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand-custom:hover {
+            transform: scale(1.05);
+        }
+
+        .brand-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-teal);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(0, 173, 181, 0.3);
+        }
+
+        .brand-text h1 {
+            font-size: 1.5rem;
+            margin: 0;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .brand-text p {
+            font-size: 0.65rem;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link-custom {
+            color: var(--white) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem !important;
+        }
+
+        .nav-link-custom::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-teal);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link-custom:hover::after,
+        .nav-link-custom.active::after {
+            width: 80%;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--secondary-teal) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%2300adb5" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,112C1248,107,1344,117,1392,122.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.2s both;
+            max-width: 800px;
+        }
+
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 0.75rem 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.4s both;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .rating-badge .stars {
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+            margin-right: 0.75rem;
+        }
+
+        .rating-badge .rating-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .rating-badge .review-count {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-left: 0.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-primary-custom {
+            background: var(--secondary-teal);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            box-shadow: 0 8px 24px rgba(0, 173, 181, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary-custom:hover {
+            background: #009ba3;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0, 173, 181, 0.4);
+            color: var(--white);
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--white);
+            color: var(--primary-navy);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 1s ease 0.4s both;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-card-1 {
+            top: 10%;
+            right: -10%;
+        }
+
+        .floating-card-2 {
+            bottom: 10%;
+            left: -5%;
+            animation-delay: 1.5s;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-navy);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-teal);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 700px;
+        }
+
+        /* Advantages Section */
+        .advantages-section {
+            background: var(--soft-gray);
+        }
+
+        .advantage-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-teal), var(--accent-gold));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary-teal);
+        }
+
+        .advantage-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .advantage-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--secondary-teal), #009ba3);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 24px rgba(0, 173, 181, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .advantage-card:hover .advantage-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .advantage-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+        }
+
+        .advantage-description {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Courses Section */
+        .courses-section {
+            background: var(--white);
+        }
+
+        .course-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--primary-navy);
+            background: transparent;
+            color: var(--primary-navy);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-navy);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(31, 64, 104, 0.3);
+        }
+
+        .course-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid transparent;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary-teal);
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, var(--primary-navy), #2C5364);
+            color: var(--white);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .course-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-teal);
+        }
+
+        .course-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-category {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .course-body {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-description {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            flex-grow: 1;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .course-duration {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .course-duration i {
+            color: var(--secondary-teal);
+        }
+
+        .course-level {
+            background: var(--soft-gray);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--primary-navy);
+            font-weight: 600;
+        }
+
+        .btn-course {
+            background: var(--secondary-teal);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-course:hover {
+            background: #009ba3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 173, 181, 0.3);
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: var(--soft-gray);
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-gold);
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: var(--soft-gray);
+        }
+
+        .testimonial-stars {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-dark);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary-teal), var(--accent-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .author-info h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-navy);
+            margin: 0;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--white);
+        }
+
+        .contact-info-card {
+            background: var(--soft-gray);
+            border-radius: 20px;
+            padding: 2rem;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info-card:hover {
+            background: var(--primary-navy);
+            color: var(--white);
+        }
+
+        .contact-info-card:hover .contact-info-icon,
+        .contact-info-card:hover .contact-info-title,
+        .contact-info-card:hover .contact-info-text {
+            color: var(--white);
+        }
+
+        .contact-info-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-teal);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-navy);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info-text {
+            color: var(--text-muted);
+            line-height: 1.8;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info-text a {
+            color: inherit;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info-text a:hover {
+            color: var(--secondary-teal);
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            height: 400px;
+            background: var(--soft-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            color: var(--secondary-teal);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-teal);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary-teal);
+            padding-left: 5px;
+        }
+
+        .footer-section i {
+            color: var(--secondary-teal);
+            margin-right: 0.75rem;
+            width: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--secondary-teal);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 173, 181, 0.4);
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Modal Styling */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            background: var(--gradient-primary);
+            color: var(--white);
+            border-radius: 20px 20px 0 0;
+            border: none;
+            padding: 1.5rem 2rem;
+        }
+
+        .modal-title {
+            font-weight: 600;
+        }
+
+        .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--primary-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control,
+        .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--secondary-teal);
+            box-shadow: 0 0 0 0.2rem rgba(0, 173, 181, 0.25);
+        }
+
+        .btn-submit {
+            background: var(--secondary-teal);
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background: #009ba3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 173, 181, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .floating-card {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 140px 0 60px;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary-custom,
+            .btn-outline-custom {
+                width: 100%;
+                text-align: center;
+            }
+
+            .rating-badge {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .section {
+                padding: 50px 0;
+            }
+
+            .brand-text h1 {
+                font-size: 1.2rem;
+            }
+
+            .brand-text p {
+                font-size: 0.6rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Utility Classes */
+        .bg-soft-gray {
+            background: var(--soft-gray);
+        }
+
+        .text-teal {
+            color: var(--secondary-teal);
+        }
+
+        .text-navy {
+            color: var(--primary-navy);
+        }
+
+        .badge-custom {
+            background: var(--secondary-teal);
+            color: var(--white);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand-custom" href="#home">
+                <div class="brand-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>NICT</h1>
+                    <p>ਨੈਸ਼ਨਲ ਇੰਸਟੀਚਿਊਟ ਦਾ ਕੰਪਿਊਟਰ ਤਕਨਾਲੋਜੀ</p>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link-custom active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-custom" href="#advantages">Why NICT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-custom" href="#courses">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-custom" href="#testimonials">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link-custom" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Shape Your Tech Future at Chandigarh's Leading IT Training Institute</h1>
+                        <p class="hero-subtitle">
+                            Empowering students with industry-demand computer applications, software engineering, and digital skills in a state-of-the-art learning environment.
+                        </p>
+                        
+                        <div class="rating-badge">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <div class="rating-text">
+                                4.6 Rated
+                                <span class="review-count">(812+ Verified Student Reviews)</span>
+                            </div>
+                        </div>
+
+                        <div class="cta-buttons">
+                            <a href="#courses" class="btn-primary-custom">
+                                <i class="fas fa-book-open me-2"></i>
+                                Explore Professional Courses
+                            </a>
+                            <button class="btn-outline-custom" data-bs-toggle="modal" data-bs-target="#enquiryModal">
+                                <i class="fas fa-envelope me-2"></i>
+                                Enquire Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop" alt="Students learning at NICT">
+                        <div class="floating-card floating-card-1">
+                            <i class="fas fa-certificate text-teal" style="font-size: 2rem;"></i>
+                            <p class="mb-0 mt-2" style="color: var(--text-dark); font-weight: 600;">Industry Certified</p>
+                        </div>
+                        <div class="floating-card floating-card-2">
+                            <i class="fas fa-users text-teal" style="font-size: 2rem;"></i>
+                            <p class="mb-0 mt-2" style="color: var(--text-dark); font-weight: 600;">Expert Faculty</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section class="section advantages-section" id="advantages">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Why Choose NICT</h2>
+                <p class="section-subtitle mx-auto">
+                    Experience world-class IT education with personalized attention and industry-aligned curriculum
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="advantage-card">
+                        <div class="advantage-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3 class="advantage-title">Expert Management</h3>
+                        <p class="advantage-description">
+                            Attentive and structured guidance with a student-first approach. Our management team prioritizes individual student goals and ensures every learner receives the support needed to excel in their chosen field.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="advantage-card">
+                        <div class="advantage-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3 class="advantage-title">Dedicated Faculty</h3>
+                        <p class="advantage-description">
+                            Personalized attention given to every single student to master complex concepts. Our experienced instructors use innovative teaching methods to ensure comprehensive understanding and practical skill development.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="advantage-card">
+                        <div class="advantage-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="advantage-title">Optimal Learning Environment</h3>
+                        <p class="advantage-description">
+                            Well-maintained modern computer labs and comprehensive technical infrastructure. State-of-the-art facilities equipped with latest software and hardware to provide hands-on industry-standard training experience.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="section courses-section" id="courses">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Professional Course Spectrum</h2>
+                <p class="section-subtitle mx-auto">
+                    Industry-aligned programs designed to transform beginners into job-ready IT professionals
+                </p>
+            </div>
+
+            <div class="course-filters">
+                <button class="filter-btn active" data-filter="all">All Courses</button>
+                <button class="filter-btn" data-filter="development">Development</button>
+                <button class="filter-btn" data-filter="design">Design</button>
+                <button class="filter-btn" data-filter="certification">Certification</button>
+            </div>
+
+            <div class="row g-4" id="courseGrid">
+                <!-- Course 1 -->
+                <div class="col-lg-4 col-md-6 course-item" data-category="development">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <div class="course-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3 class="course-title">Full-Stack Web Development</h3>
+                            <p class="course-category">Software Development</p>
+                        </div>
+                        <div class="course-body">
+                            <p class="course-description">
+                                Master front-end and back-end technologies including HTML5, CSS3, JavaScript, React, Node.js, and database management. Build complete web applications from scratch with industry best practices and modern frameworks.
+                            </p>
+                            <div class="course-meta">
+                                <div class="course-duration">
+                                    <i class="far fa-clock"></i>
+                                    <span>6 Months</span>
+                                </div>
+                                <span class="course-level">Advanced</span>
+                            </div>
+                            <button class="btn-course">
+                                <i class="fas fa-file-alt me-2"></i>View Syllabus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="col-lg-4 col-md-6 course-item" data-category="development">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <div class="course-icon">
+                                <i class="fab fa-python"></i>
+                            </div>
+                            <h3 class="course-title">Python Programming & Data Science</h3>
+                            <p class="course-category">Software Development</p>
+                        </div>
+                        <div class="course-body">
+                            <p class="course-description">
+                                Comprehensive Python training covering core programming, object-oriented concepts, data analysis with Pandas, NumPy, and machine learning fundamentals. Perfect for aspiring data scientists and automation engineers.
+                            </p>
+                            <div class="course-meta">
+                                <div class="course-duration">
+                                    <i class="far fa-clock"></i>
+                                    <span>4 Months</span>
+                                </div>
+                                <span class="course-level">Intermediate</span>
+                            </div>
+                            <button class="btn-course">
+                                <i class="fas fa-file-alt me-2"></i>View Syllabus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="col-lg-4 col-md-6 course-item" data-category="development">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <div class="course-icon">
+                                <i class="fab fa-java"></i>
+                            </div>
+                            <h3 class="course-title">Java & C++ Programming</h3>
+                            <p class="course-category">Core Programming</p>
+                        </div>
+                        <div class="course-body">
+                            <p class="course-description">
+                                Strong foundation in object-oriented programming with Java and C++. Learn data structures, algorithms, multithreading, and build enterprise-level applications. Essential for software engineering career paths.
+                            </p>
+                            <div class="course-meta">
+                                <div class="course-duration">
+                                    <i class="far fa-clock"></i>
+                                    <span>5 Months</span>
+                                </div>
+                                <span class="course-level">Beginner</span>
+                            </div>
+                            <button class="btn-course">
+                                <i class="fas fa-file-alt me-2"></i>View Syllabus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="col-lg-4 col-md-6 course-item" data-category="design">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <div class="course-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h3 class="course-title">Web Designing & UI/UX</h3>
+                            <p class="course-category">Digital Design</p>
+                        </div>
+                        <div class="course-body">
+                            <p class="course-description">
+                                Learn responsive web design, user interface principles, Adobe XD, Figma, and modern CSS frameworks. Create stunning, user-friendly websites with industry-standard design tools and methodologies.
+                            </p>
+                            <div class="course-meta">
+                                <div class="course-duration">
+                                    <i class="far fa-clock"></i>
+                                    <span>3 Months</span>
+                                </div>
+                                <span class="course-level">Beginner</span>
+                            </div>
+                            <button class="btn-course">
+                                <i class="fas fa-file-alt me-2"></i>View Syllabus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="col-lg-4 col-md-6 course-item" data-category="certification">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <div class="course-icon">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            <h3 class="course-title">Advanced Computer Applications</h3>
+                            <p class="course-category">IT Certification</p>
+                        </div>
+                        <div class="course-body">
+                            <p class="course-description">
+                                Complete IT fundamentals including MS Office Suite mastery, database management, networking basics, and digital literacy. Industry-recognized certification preparing you for corporate environments.
+                            </p>
+                            <div class="course-meta">
+                                <div class="course-duration">
+                                    <i class="far fa-clock"></i>
+                                    <span>6 Months</span>
+                                </div>
+                                <span class="course-level">Beginner</span>
+                            </div>
+                            <button class="btn-course">
+                                <i class="fas fa-file-alt me-2"></i>View Syllabus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course 6 -->
+                <div class="col-lg-4 col-md-6 course-item" data-category="certification">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <div class="course-icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <h3 class="course-title">Digital Marketing & SEO</h3>
+                            <p class="course-category">Digital Technologies</p>
+                        </div>
+                        <div class="course-body">
+                            <p class="course-description">
+                                Master digital marketing strategies, SEO optimization, social media marketing, Google Analytics, and content marketing. Build comprehensive digital campaigns for business growth and brand visibility.
+                            </p>
+                            <div class="course-meta">
+                                <div class="course-duration">
+                                    <i class="far fa-clock"></i>
+                                    <span>3 Months</span>
+                                </div>
+                                <span class="course-level">Intermediate</span>
+                            </div>
+                            <button class="btn-course">
+                                <i class="fas fa-file-alt me-2"></i>View Syllabus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials-section" id="testimonials">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title text-white">What Our 800+ Graduates Say</h2>
+                <p class="section-subtitle mx-auto text-white-50">
+                    Real experiences from students who transformed their careers with NICT
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "Good management, nice teachers, and they give attention to every student...!"
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">S</div>
+                            <div class="author-info">
+                                <h5>NICT Student</h5>
+                                <p>Full-Stack Development Graduate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "Good studying environment and learnt a lot from here."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">A</div>
+                            <div class="author-info">
+                                <h5>NICT Student</h5>
+                                <p>Python Programming Graduate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <i class="fas fa-quote-right quote-icon"></i>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">
+                            "It was a good experience here. All facilities are well maintained and good."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">R</div>
+                            <div class="author-info">
+                                <h5>NICT Student</h5>
+                                <p>Web Designing Graduate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Visit Us & Get Started</h2>
+                <p class="section-subtitle mx-auto">
+                    Connect with us to begin your journey towards a successful IT career
+                </p>
+            </div>
+
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-info-card">
+                        <i class="fas fa-map-marker-alt contact-info-icon"></i>
+                        <h4 class="contact-info-title">Our Location</h4>
+                        <p class="contact-info-text">
+                            SCO 25, 1st Floor<br>
+                            Sector 15 C Market<br>
+                            Chandigarh, 160015<br>
+                            <span class="badge-custom mt-2">QQ2C+PV Chandigarh</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-info-card">
+                        <i class="fas fa-phone-alt contact-info-icon"></i>
+                        <h4 class="contact-info-title">Call Us</h4>
+                        <p class="contact-info-text">
+                            Direct Hotline:<br>
+                            <a href="tel:09872000706" style="font-size: 1.5rem; font-weight: 700; color: var(--secondary-teal);">098720 00706</a><br>
+                            <small>Monday - Saturday</small><br>
+                            <small>8:00 AM - 8:00 PM</small>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="contact-info-card">
+                        <i class="fas fa-clock contact-info-icon"></i>
+                        <h4 class="contact-info-title">Opening Hours</h4>
+                        <p class="contact-info-text">
+                            <strong>Open Daily:</strong><br>
+                            8:00 AM - 8:00 PM<br>
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle"></i> Regional holidays and Eid al-Adha may affect these hours
+                            </small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <h4>NICT - Sector 15C, Chandigarh</h4>
+                            <p>SCO 25, 1st Floor, Sector 15 C Market</p>
+                            <a href="https://nict.edu.in" target="_blank" class="btn btn-primary-custom mt-3">
+                                <i class="fas fa-globe me-2"></i>Visit nict.edu.in
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- About Section -->
+                <div class="footer-section">
+                    <h4>
+                        <i class="fas fa-graduation-cap me-2"></i>
+                        NICT Chandigarh
+                    </h4>
+                    <p>
+                        National Institute of Computer Technology is Chandigarh's premier IT training institute, committed to empowering students with industry-relevant skills and comprehensive technical education.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#home">
+                        <i class="fas fa-chevron-right"></i>
+                        Home
+                    </a>
+                    <a href="#advantages">
+                        <i class="fas fa-chevron-right"></i>
+                        Why Choose NICT
+                    </a>
+                    <a href="#courses">
+                        <i class="fas fa-chevron-right"></i>
+                        Our Courses
+                    </a>
+                    <a href="#testimonials">
+                        <i class="fas fa-chevron-right"></i>
+                        Student Reviews
+                    </a>
+                    <a href="#contact">
+                        <i class="fas fa-chevron-right"></i>
+                        Contact Us
+                    </a>
+                </div>
+
+                <!-- Popular Courses -->
+                <div class="footer-section">
+                    <h4>Popular Courses</h4>
+                    <a href="#courses">
+                        <i class="fas fa-chevron-right"></i>
+                        Full-Stack Web Development
+                    </a>
+                    <a href="#courses">
+                        <i class="fas fa-chevron-right"></i>
+                        Python Programming
+                    </a>
+                    <a href="#courses">
+                        <i class="fas fa-chevron-right"></i>
+                        Java & C++ Programming
+                    </a>
+                    <a href="#courses">
+                        <i class="fas fa-chevron-right"></i>
+                        Web Designing
+                    </a>
+                    <a href="#courses">
+                        <i class="fas fa-chevron-right"></i>
+                        Digital Marketing
+                    </a>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-section">
+                    <h4>Contact Information</h4>
+                    <p>
+                        <i class="fas fa-map-marker-alt"></i>
+                        SCO 25, 1st Floor, Sector 15 C, Chandigarh - 160015
+                    </p>
+                    <p>
+                        <i class="fas fa-phone"></i>
+                        098720 00706
+                    </p>
+                    <p>
+                        <i class="fas fa-globe"></i>
+                        <a href="https://nict.edu.in" target="_blank">nict.edu.in</a>
+                    </p>
+                    <p>
+                        <i class="fas fa-clock"></i>
+                        Daily: 8:00 AM - 8:00 PM
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; 2024 NICT - National Institute of Computer Technology, Chandigarh. All Rights Reserved.
+                </p>
+                <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                    <a href="#" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; margin: 0 1rem;">Privacy Policy</a>
+                    <a href="#" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; margin: 0 1rem;">Terms of Service</a>
+                    <a href="#" style="color: rgba(255, 255, 255, 0.7); text-decoration: none; margin: 0 1rem;">Student Portal</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enquiry Modal -->
+    <div class="modal fade" id="enquiryModal" tabindex="-1" aria-labelledby="enquiryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="enquiryModalLabel">
+                        <i class="fas fa-envelope me-2"></i>
+                        Enquire About Our Courses
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="enquiryForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="fullName" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="fullName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label">Phone Number *</label>
+                                <input type="tel" class="form-control" id="phone" required pattern="[0-9]{10}">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="course" class="form-label">Course of Interest *</label>
+                                <select class="form-select" id="course" required>
+                                    <option value="">Select a course</option>
+                                    <option value="fullstack">Full-Stack Web Development</option>
+                                    <option value="python">Python Programming & Data Science</option>
+                                    <option value="java">Java & C++ Programming</option>
+                                    <option value="webdesign">Web Designing & UI/UX</option>
+                                    <option value="adca">Advanced Computer Applications</option>
+                                    <option value="digital">Digital Marketing & SEO</option>
+                                    <option value="other">Other / Not Sure</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="qualification" class="form-label">Educational Qualification</label>
+                                <select class="form-select" id="qualification">
+                                    <option value="">Select qualification</option>
+                                    <option value="12th">12th Pass</option>
+                                    <option value="graduate">Graduate</option>
+                                    <option value="postgraduate">Post Graduate</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="experience" class="form-label">Prior IT Experience</label>
+                                <select class="form-select" id="experience">
+                                    <option value="none">No Experience</option>
+                                    <option value="beginner">Beginner (0-1 year)</option>
+                                    <option value="intermediate">Intermediate (1-3 years)</option>
+                                    <option value="advanced">Advanced (3+ years)</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label">Message / Questions</label>
+                                <textarea class="form-control" id="message" rows="3" placeholder="Tell us about your learning goals..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                    <label class="form-check-label" for="agreeTerms">
+                                        I agree to receive course information and updates from NICT via email and phone.
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-submit mt-4">
+                            <i class="fas fa-paper-plane me-2"></i>
+                            Submit Enquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link-custom');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scrolling for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    const offsetTop = target.offsetTop - 80;
+
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile navbar after click
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // Course Filter System
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const courseItems = document.querySelectorAll('.course-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const filter = this.getAttribute('data-filter');
+
+                courseItems.forEach(item => {
+                    if (filter === 'all') {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 10);
+                    } else if (item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Initialize course items with transition
+        courseItems.forEach(item => {
+            item.style.transition = 'all 0.3s ease';
+        });
+
+        // Form Validation and Submission
+        const enquiryForm = document.getElementById('enquiryForm');
+        
+        enquiryForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form data
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                course: document.getElementById('course').value,
+                qualification: document.getElementById('qualification').value,
+                experience: document.getElementById('experience').value,
+                message: document.getElementById('message').value
+            };
+
+            // Phone validation
+            const phoneInput = document.getElementById('phone');
+            const phonePattern = /^[0-9]{10}$/;
+            
+            if (!phonePattern.test(phoneInput.value)) {
+                phoneInput.setCustomValidity('Please enter a valid 10-digit phone number');
+                phoneInput.reportValidity();
+                return;
+            } else {
+                phoneInput.setCustomValidity('');
+            }
+
+            // Email validation
+            const emailInput = document.getElementById('email');
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailPattern.test(emailInput.value)) {
+                emailInput.setCustomValidity('Please enter a valid email address');
+                emailInput.reportValidity();
+                return;
+            } else {
+                emailInput.setCustomValidity('');
+            }
+
+            // Simulate form submission
+            console.log('Form Data Submitted:', formData);
+
+            // Show success message
+            alert('Thank you for your enquiry! Our team will contact you within 24 hours at ' + formData.phone);
+
+            // Close modal and reset form
+            const modal = bootstrap.Modal.getInstance(document.getElementById('enquiryModal'));
+            modal.hide();
+            this.reset();
+        });
+
+        // Real-time phone validation
+        document.getElementById('phone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '').substring(0, 10);
+        });
+
+        // Course card click handler for View Syllabus
+        document.querySelectorAll('.btn-course').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const courseTitle = this.closest('.course-card').querySelector('.course-title').textContent;
+                alert('Syllabus for "' + courseTitle + '" will be available shortly. Please contact us at 098720 00706 for detailed information.');
+            });
+        });
+
+        // Add animation on scroll for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.advantage-card, .course-card, .testimonial-card, .contact-info-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Console branding
+        console.log('%c🎓 NICT - National Institute of Computer Technology', 'font-size: 20px; font-weight: bold; color: #1f4068;');
+        console.log('%cShape Your Tech Future in Chandigarh', 'font-size: 14px; color: #00adb5;');
+        console.log('%cVisit us at: SCO 25, Sector 15C, Chandigarh | Call: 098720 00706', 'font-size: 12px; color: #636e72;');
+
+        // Prevent right-click on images (optional)
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('contextmenu', (e) => e.preventDefault());
+        });
+
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease-in';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
